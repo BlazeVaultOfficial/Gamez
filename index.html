@@ -100,8 +100,7 @@ function loop(now){raf=0;if(mode!=="playing"){draw();return}let dt=(now-last)/10
 function launch(){if(mode==="playing"&&balls[0]&&balls[0].stuck){balls[0].stuck=false;launchReady=false;tone(420,.08)}}
 function startLoop(){if(!raf&&mode==="playing"){last=performance.now();raf=requestAnimationFrame(loop)}}
 $("startBtn").onclick=()=>{if(mode==="paused"){mode="playing";hideOverlay();$("stateLabel").textContent="RUNNING";startLoop()}else newRun()};
-$("howBtn").onclick=()=>showOverlay("⌖","HOW TO PLAY","Move your paddle with the keyboard or pointer. Bounce the orb into every target. Catch falling power-ups for triple-shot, heavy pulse, rapid fire, multi-orb, wide deck and guard field. Clear each grid to unlock the next, tougher level. Space fires while a weapon is active.","GOT IT",false);
-$("howBtn").addEventListener("click",()=>{$("startBtn").onclick=()=>{mode="playing";hideOverlay();$("stateLabel").textContent="RUNNING";startLoop()};$("startBtn").textContent="BACK TO GAME"});
+$("howBtn").onclick=()=>{showOverlay("⌖","HOW TO PLAY","Move your paddle with the keyboard or pointer. Bounce the orb into every target. Catch falling power-ups for triple-shot, heavy pulse, rapid fire, multi-orb, wide deck and guard field. Clear each grid to unlock the next, tougher level. Space fires while a weapon is active.","START RUN ↗",false);$("startBtn").onclick=()=>newRun()};
 $("pauseBtn").onclick=pause;$("restartBtn").onclick=()=>{if(confirm("Restart this run from level 1?"))newRun()};
 $("soundBtn").onclick=()=>{sound=!sound;$("soundBtn").textContent=sound?"♫ SOUND ON":"♫ SOUND OFF";if(sound)tone(440,.08)};
 $("fullBtn").onclick=()=>{let el=$("stage");if(!document.fullscreenElement&&el.requestFullscreen)el.requestFullscreen();else if(document.exitFullscreen)document.exitFullscreen()};
