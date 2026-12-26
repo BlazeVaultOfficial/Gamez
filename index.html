@@ -1,149 +1,151 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GAMEZ.RUN.PLACE — PLAY LIKE A PSYCHO</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Geist:wght@400;700;900&display=swap" rel="stylesheet">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b12">
+<title>GAMEZ | Play something legendary</title>
+<meta name="description" content="Discover and play free browser games instantly. Explore arcade, puzzle, racing, brain and casual games on GAMEZ. No downloads required.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--lime:#D4FF00;--pink:#FF2E93;--violet:#7A5CFF;--bg:#050507}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:#fff;font-family:'Geist',sans-serif;overflow-x:hidden}
-::selection{background:var(--lime);color:#000}
-
-/* TOP TICKER */
-.ticker{background:var(--lime);color:#000;white-space:nowrap;overflow:hidden;padding:8px 0;font-family:'Bebas Neue';font-size:18px;letter-spacing:1px;display:flex}
-.ticker div{animation:scroll 20s linear infinite;display:flex;gap:40px}
-@keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-
-/* NAV */
-nav{padding:18px 4%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:99;background:rgba(5,5,7,0.85);backdrop-filter:blur(20px);border-bottom:1px solid #15151a}
-.logo{font-family:'Bebas Neue';font-size:34px;letter-spacing:1px}
-.logo span{color:var(--lime)}
-.nav-right{display:flex;gap:12px;align-items:center}
-.pill{border:1px solid #222;border-radius:99px;padding:8px 14px;font-size:11px;font-weight:700;letter-spacing:1px}
-.pill.live{background:#fff;color:#000;border-color:#fff}
-.pill.live i{width:8px;height:8px;background:#0f0;border-radius:50%;display:inline-block;margin-right:6px;box-shadow:0 0 8px #0f0;animation:blink 1s infinite}
-@keyframes blink{50%{opacity:0.3}}
-
-/* HERO */
-.hero{padding:50px 4% 20px;display:grid;grid-template-columns:1.3fr 0.7fr;gap:20px}
-@media(max-width:900px){.hero{grid-template-columns:1fr}}
-.big{font-family:'Bebas Neue';font-size:clamp(60px, 11vw, 150px);line-height:0.85;letter-spacing:-2px}
-.big em{font-style:normal;color:transparent;-webkit-text-stroke:1.5px var(--lime)}
-.big .pink{color:var(--pink);-webkit-text-stroke:0}
-.sub{margin-top:18px;font-size:18px;color:#8a8a95;max-width:480px;line-height:1.5}
-.sub b{color:#fff}
-.ctas{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap}
-.btn{padding:16px 26px;border-radius:14px;font-weight:900;font-size:14px;letter-spacing:1px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;cursor:pointer;transition:0.2s}
-.btn-lime{background:var(--lime);color:#000;box-shadow:0 0 30px rgba(212,255,0,0.3)}
-.btn-lime:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 0 50px rgba(212,255,0,0.5)}
-.btn-dark{background:#15151a;border:1px solid #222;color:#fff}
-.btn-dark:hover{background:#1e1e26}
-
-.hero-right{display:grid;gap:12px}
-.stat-card{background:#111116;border:1px solid #1e1e26;border-radius:20px;padding:18px;display:flex;justify-content:space-between;align-items:center}
-.stat-card h4{font-size:32px;font-weight:900}
-.stat-card span{font-size:10px;letter-spacing:2px;color:#666}
-.creator{background:linear-gradient(135deg, #1a1a2a, #111);border:1px solid #222;border-radius:20px;padding:16px;display:flex;gap:12px;align-items:center}
-.creator .av{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--pink));display:grid;place-items:center;font-weight:900}
-.creator small{color:#666;font-size:11px;letter-spacing:1px}
-
-/* GAMES BENTO */
-.games{padding:30px 4%}
-.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-.head h2{font-family:'Bebas Neue';font-size:38px;letter-spacing:1px}
-.filters{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
-.f{white-space:nowrap;padding:10px 16px;border-radius:99px;background:#111116;border:1px solid #1e1e26;font-size:12px;font-weight:700;cursor:pointer}
-.f.active{background:#fff;color:#000}
-
-.bento{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:200px;gap:14px}
-@media(max-width:900px){.bento{grid-template-columns:repeat(2,1fr);grid-auto-rows:180px}}
-.card{border-radius:24px;border:1px solid #1e1e26;position:relative;overflow:hidden;cursor:pointer;transition:0.3s;background:#111116}
-.card:hover{transform:translateY(-4px) scale(1.01);border-color:#2a2a3a;box-shadow:0 20px 60px rgba(0,0,0,0.6)}
-.card:nth-child(1){grid-column:span 8;grid-row:span 2;background:radial-gradient(500px 300px at 20% 0%, #2a1a4a, #111116)}
-.card:nth-child(2){grid-column:span 4;background:radial-gradient(400px 200px at 0% 0%, #2a3a1a, #111116)}
-.card:nth-child(3){grid-column:span 4}
-.card:nth-child(4){grid-column:span 3}
-.card:nth-child(5){grid-column:span 5;grid-row:span 1}
-.card:nth-child(6){grid-column:span 4}
-.card:nth-child(n+7){grid-column:span 3}
-@media(max-width:900px){.card:nth-child(n){grid-column:span 1 !important;grid-row:span 1 !important}.card:nth-child(1){grid-column:span 2 !important;grid-row:span 2 !important}}
-
-.card-top{padding:18px;display:flex;justify-content:space-between}
-.badge{font-size:9px;padding:5px 8px;border-radius:99px;font-weight:900;letter-spacing:1px}
-.badge-hot{background:var(--pink);color:#fff}
-.badge-new{background:var(--lime);color:#000}
-.badge-live{background:#000;color:#0f0;border:1px solid #1a2a1a}
-.card-icon{position:absolute;left:18px;bottom:64px;font-size:64px;filter:drop-shadow(0 10px 20px rgba(0,0,0,0.5));transition:0.3s}
-.card:hover .card-icon{transform:scale(1.1) rotate(-5deg)}
-.card-info{position:absolute;bottom:0;left:0;right:0;padding:16px 18px;background:linear-gradient(0deg, rgba(0,0,0,0.9) 0%, transparent 100%)}
-.card-info h3{font-size:16px;font-weight:900}
-.card-info p{font-size:11px;color:#888;margin-top:2px;letter-spacing:0.5px}
-.players{position:absolute;right:14px;bottom:16px;background:#000000aa;backdrop-filter:blur(6px);border:1px solid #222;padding:6px 10px;border-radius:99px;font-size:10px}
-
-/* FOOTER */
-footer{margin-top:40px;padding:30px 4%;border-top:1px solid #15151a;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:#444;font-size:11px;letter-spacing:1px}
-footer a{color:#666;text-decoration:none}
-footer a:hover{color:var(--lime)}
+:root{color-scheme:dark;--bg:#080b12;--panel:#101622;--panel2:#151e2c;--line:#202b3c;--text:#f4f7fb;--muted:#91a0b5;--accent:#a7f36b;--accent2:#72d9ff;--pink:#ff78ae;--shadow:0 22px 70px #0008}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 78% -15%,#193044 0,transparent 38%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}button,input{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}::selection{background:var(--accent);color:#08100a}
+.topline{height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--pink))}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 max(5%,calc((100% - 1320px)/2));border-bottom:1px solid #ffffff10;background:#080b12d9;backdrop-filter:blur(18px);position:sticky;top:0;z-index:20}
+.brand{font:700 25px 'Space Grotesk';letter-spacing:-1.4px}.brand b{color:var(--accent)}.brand small{font:600 9px 'DM Sans';color:var(--muted);letter-spacing:2px;display:block;margin-top:-3px}
+.navlinks{display:flex;gap:25px;color:#b2bdcc;font-size:13px;font-weight:700}.navlinks a:hover{color:var(--accent)}
+.navright{display:flex;gap:10px;align-items:center}.iconbtn,.themebtn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:12px;padding:10px 13px}.iconbtn:hover,.themebtn:hover{border-color:var(--accent)}
+.wrap{max-width:1320px;margin:auto;padding:0 26px}
+.hero{padding:76px 0 45px;display:grid;grid-template-columns:1.15fr .85fr;gap:45px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #a7f36b44;background:#a7f36b0d;color:var(--accent);padding:8px 12px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
+.pulse{width:7px;height:7px;background:var(--accent);border-radius:50%;box-shadow:0 0 14px var(--accent)}
+h1{font:700 clamp(48px,7vw,88px)/.99 'Space Grotesk';letter-spacing:-5px;margin:22px 0 17px}h1 span{color:var(--accent)}.hero p{color:var(--muted);font-size:16px;line-height:1.8;max-width:570px;margin:0}
+.heroactions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.primary,.secondary{padding:14px 19px;border-radius:13px;font-weight:800;font-size:13px;border:1px solid transparent}.primary{background:var(--accent);color:#0b1208;box-shadow:0 8px 30px #a7f36b22}.primary:hover{transform:translateY(-2px);filter:brightness(1.05)}.secondary{background:var(--panel);border-color:var(--line);color:var(--text)}
+.heroart{min-height:300px;border:1px solid #ffffff12;border-radius:28px;background:linear-gradient(145deg,#19293a,#101622 62%,#17251d);position:relative;overflow:hidden;display:grid;place-items:center;box-shadow:var(--shadow)}
+.orbit{position:absolute;width:270px;height:270px;border:1px solid #a7f36b38;border-radius:50%;box-shadow:0 0 70px #a7f36b10,inset 0 0 70px #a7f36b0c}.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #72d9ff33;border-radius:50%;inset:27px}.orbit:after{inset:58px;border-color:#ff78ae30}
+.heroemoji{font-size:100px;filter:drop-shadow(0 20px 30px #0008);z-index:1;animation:float 4s ease-in-out infinite}@keyframes float{50%{transform:translateY(-12px) rotate(4deg)}}
+.floatcard{position:absolute;background:#0b111ddd;border:1px solid #ffffff20;padding:12px 15px;border-radius:14px;backdrop-filter:blur(10px);font-size:11px;color:var(--muted)}.floatcard strong{display:block;color:var(--text);font-size:14px;margin-top:3px}.fc1{top:25px;left:25px}.fc2{right:22px;bottom:26px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 42px}.stat{background:#101622a8;border:1px solid var(--line);border-radius:16px;padding:17px 20px}.stat strong{font:700 25px 'Space Grotesk';display:block}.stat span{font-size:10px;color:var(--muted);letter-spacing:1.4px;font-weight:800}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:36px 0 18px}.sectionhead h2{font:700 26px 'Space Grotesk';letter-spacing:-1px;margin:0}.sectionhead p{color:var(--muted);font-size:12px;margin:6px 0 0}.tools{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 17px}.search{flex:1;min-width:220px;position:relative}.search input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px 15px 13px 42px;color:var(--text);outline:none}.search input:focus{border-color:var(--accent)}.search:before{content:"⌕";position:absolute;left:15px;top:6px;font-size:25px;color:var(--muted)}
+.filters{display:flex;gap:7px;overflow:auto;padding-bottom:5px;scrollbar-width:none}.filter{white-space:nowrap;background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:10px 14px;border-radius:99px;font-size:11px;font-weight:800}.filter.active,.filter:hover{background:var(--accent);border-color:var(--accent);color:#0a1208}
+.gamegrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.gamecard{min-width:0;background:linear-gradient(145deg,#151e2c,#101622);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.22s;position:relative}.gamecard:hover{transform:translateY(-5px);border-color:#a7f36b88;box-shadow:0 16px 40px #0005}.gameart{height:142px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 70%,var(--glow,#a7f36b22),transparent 65%),linear-gradient(140deg,#1b2939,#111722)}.gameart:after{content:"";position:absolute;width:115px;height:115px;border:1px solid #ffffff16;border-radius:35%;transform:rotate(35deg)}.gameemoji{font-size:57px;z-index:1;filter:drop-shadow(0 9px 13px #0008);transition:.25s}.gamecard:hover .gameemoji{transform:scale(1.13) rotate(-5deg)}.gamebadge{position:absolute;top:11px;left:11px;background:#080d15cc;border:1px solid #ffffff1c;color:var(--accent);border-radius:7px;padding:5px 7px;font-size:8px;font-weight:900;letter-spacing:1px}.fav{position:absolute;right:10px;top:9px;border:0;background:#080d15bb;color:#aab6c5;border-radius:9px;width:30px;height:30px;font-size:17px;z-index:2}.fav.on{color:#ff78ae}.gamebody{padding:13px 14px 14px}.gamebody h3{font:700 14px 'Space Grotesk';margin:0 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gamebody p{font-size:10px;color:var(--muted);margin:0 0 12px;min-height:15px}.gamefoot{display:flex;justify-content:space-between;align-items:center}.tag{font-size:9px;color:#aab7c8;background:#ffffff09;padding:5px 8px;border-radius:6px}.playmini{background:transparent;border:1px solid #a7f36b55;color:var(--accent);border-radius:8px;padding:7px 11px;font-size:10px;font-weight:900}.playmini:hover{background:var(--accent);color:#091008}
+.empty{grid-column:1/-1;padding:45px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:18px}
+.loadmore{display:block;margin:25px auto 0;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:13px 22px;border-radius:12px;font-weight:800}.loadmore:hover{border-color:var(--accent)}
+.footer{margin-top:70px;border-top:1px solid var(--line);padding:28px 0 38px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.footer b{color:var(--text)}
+.modal{position:fixed;inset:0;background:#02050bdc;backdrop-filter:blur(14px);z-index:50;display:none;align-items:center;justify-content:center;padding:16px}.modal.open{display:flex}.gamewindow{width:min(760px,100%);max-height:92vh;overflow:auto;background:var(--panel);border:1px solid #ffffff24;border-radius:22px;box-shadow:var(--shadow)}.gamebar{display:flex;align-items:center;justify-content:space-between;padding:16px 19px;border-bottom:1px solid var(--line)}.gamebar h2{font:700 17px 'Space Grotesk';margin:0}.close{background:#ffffff0b;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:8px 12px}.gamearea{padding:24px;min-height:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.gamearea h3{font:700 23px 'Space Grotesk';margin:5px 0 10px}.gamearea p{color:var(--muted);font-size:13px;line-height:1.6;max-width:500px}.gamecontrols{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin:15px 0}.gameinput{background:#080d15;border:1px solid var(--line);color:var(--text);padding:12px 14px;border-radius:10px;min-width:180px;outline:none}.gameinput:focus{border-color:var(--accent)}.gamebtn{background:var(--accent);border:0;color:#0a1208;border-radius:10px;padding:12px 17px;font-weight:900}.gamebtn.alt{background:var(--panel2);border:1px solid var(--line);color:var(--text)}.bigemoji{font-size:66px;margin:8px}.scoreline{font:700 14px 'Space Grotesk';color:var(--accent);margin:8px}.tiles{display:grid;grid-template-columns:repeat(4, minmax(48px,68px));gap:8px;margin:15px auto}.tile{height:58px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:21px;font-weight:800}.tile:hover{border-color:var(--accent)}.tile.good{background:#a7f36b22;border-color:var(--accent)}.tile.bad{background:#ff78ae22;border-color:var(--pink)}.canvasgame{background:#080d15;border:1px solid var(--line);border-radius:12px;max-width:100%;touch-action:none}.light{--bg:#f2f5f8;--panel:#fff;--panel2:#e9eef3;--line:#dce3eb;--text:#17202b;--muted:#66758a;--shadow:0 22px 70px #26364a22;color-scheme:light}.light .nav{background:#f2f5f8e8}.light .heroart{background:linear-gradient(145deg,#dce9ed,#f8fafb 62%,#e8f2e5)}.light .floatcard{background:#ffffffdd}.light .gameart{background:radial-gradient(circle at 50% 70%,var(--glow,#a7f36b22),transparent 65%),linear-gradient(140deg,#e4ebf1,#f5f7fa)}.light .gameinput{background:#f4f7fa;color:#17202b}
+@media(max-width:950px){.gamegrid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{gap:25px}.navlinks{gap:13px}}
+@media(max-width:680px){.nav{height:64px;padding:0 17px}.navlinks{display:none}.brand{font-size:22px}.wrap{padding:0 16px}.hero{padding:48px 0 30px;grid-template-columns:1fr}.heroart{min-height:235px}.heroemoji{font-size:82px}h1{font-size:59px;letter-spacing:-3.5px}.hero p{font-size:14px}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:21px}.stat span{font-size:8px}.gamegrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gameart{height:120px}.gameemoji{font-size:48px}.gamebody{padding:11px}.gamebody h3{font-size:12px}.sectionhead h2{font-size:22px}.sectionhead{align-items:start;flex-direction:column}.gamearea{padding:18px;min-height:290px}.footer{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="ticker"><div>
-<span>⚡ NO LOGIN ⚡ NO ADS HELL ⚡ INSTANT PLAY ⚡ MADE BY PRABHASHA ⚡ SAME DEV AS TOOLZ.RUN.PLACE ⚡ </span>
-<span>⚡ NO LOGIN ⚡ NO ADS HELL ⚡ INSTANT PLAY ⚡ MADE BY PRABHASHA ⚡ SAME DEV AS TOOLZ.RUN.PLACE ⚡ </span>
-<span>⚡ NO LOGIN ⚡ NO ADS HELL ⚡ INSTANT PLAY ⚡ MADE BY PRABHASHA ⚡ SAME DEV AS TOOLZ.RUN.PLACE ⚡ </span>
-</div></div>
-
-<nav>
-<div class="logo">GAMEZ<span>.RUN</span>.PLACE</div>
-<div class="nav-right">
-<div class="pill"><i></i>12,483 ONLINE</div>
-<div class="pill live">● LIVE NOW</div>
-</div>
-</nav>
-
-<section class="hero">
-<div>
-<div class="big">PLAY<br><em>FASTER.</em><br><span class="pink">DIE LESS.</span></div>
-<div class="sub">The web game site that doesn't suck. <b>50+ handpicked games</b>, zero download, zero cringe. Built by a gamer who hates slow sites.</div>
-<div class="ctas">
-<a class="btn btn-lime" href="#games">START PLAYING →</a>
-<a class="btn btn-dark" href="https://toolz.run.place">VISIT TOOLZ.RUN.PLACE ↗</a>
-</div>
-</div>
-<div class="hero-right">
-<div class="stat-card"><div><h4>50+</h4><span>GAMES</span></div><div style="font-size:32px">🎮</div></div>
-<div class="stat-card"><div><h4>0.4s</h4><span>AVG LOAD</span></div><div style="font-size:32px">⚡</div></div>
-<div class="creator"><div class="av">PK</div><div><div style="font-weight:900;font-size:13px">Prabhasha Kulathunga</div><small>DEV • GAMER • TOOLZ.RUN.PLACE CREATOR</small></div><div style="margin-left:auto;font-size:18px">↗</div></div>
-</div>
-</section>
-
-<section class="games" id="games">
-<div class="head">
-<h2>FEATURED — PLAY NOW</h2>
-<div class="filters"><div class="f active">🔥 ALL</div><div class="f">⚔️ ACTION</div><div class="f">🧩 PUZZLE</div><div class="f">🏎️ RACING</div><div class="f">👾 RETRO</div></div>
-</div>
-
-<div class="bento">
-<div class="card"><div class="card-top"><div class="badge badge-hot">🔥 HOTTEST</div><div class="badge badge-live">● 12K LIVE</div></div><div class="card-icon">🚀</div><div class="card-info"><h3>SPACE BLASTER X — BOSS RUSH</h3><p>ACTION • FPS • NEW UPDATE</p></div><div class="players">▶ PLAY</div></div>
-<div class="card"><div class="card-top"><div class="badge badge-new">NEW DROP</div></div><div class="card-icon">🐍</div><div class="card-info"><h3>NEON SNAKE</h3><p>CLASSIC REBORN</p></div><div class="players">25k</div></div>
-<div class="card"><div class="card-top"><div class="badge badge-live">● LIVE</div></div><div class="card-icon">🧩</div><div class="card-info"><h3>2048 CHAOS</h3><p>PUZZLE • ADDICTIVE</p></div><div class="players">12k</div></div>
-<div class="card"><div class="card-top"><div class="badge badge-new">NEW</div></div><div class="card-icon">🏎️</div><div class="card-info"><h3>DRIFT MINI</h3><p>RACING</p></div></div>
-<div class="card"><div class="card-top"><div class="badge badge-hot">VIRAL</div></div><div class="card-icon">⚡</div><div class="card-info"><h3>REFLEX TEST - 0.1s CHALLENGE</h3><p>TRY HARD MODE • TIKTOK VIRAL</p></div><div class="players">44k playing</div></div>
-<div class="card"><div class="card-top"><div class="badge badge-live">● LIVE</div></div><div class="card-icon">🧠</div><div class="card-info"><h3>MIND FLIP</h3><p>BRAIN GAME</p></div></div>
-</div>
-</section>
-
-<footer>
-<div>© 2026 GAMEZ.RUN.PLACE — BUILT BY PRABHASHA KULATHUNGA • SAME DEV AS TOOLZ.RUN.PLACE</div>
-<div><a href="#">DISCORD</a> &nbsp; <a href="#">GITHUB</a> &nbsp; <a href="https://toolz.run.place">TOOLZ</a></div>
-</footer>
-
+<div class="topline"></div>
+<header class="nav"><a class="brand" href="#">GAMEZ<b>.</b><small>THE PLAYGROUND</small></a><nav class="navlinks"><a href="#library">Discover</a><a href="#library" data-jump="Arcade">Arcade</a><a href="#library" data-jump="Puzzle">Puzzle</a><a href="#library" data-jump="Brain">Brain games</a></nav><div class="navright"><button class="iconbtn" id="favNav">♡ <span id="favCount">0</span></button><button class="themebtn" id="themeBtn" aria-label="Toggle colour theme">☼</button></div></header>
+<main class="wrap">
+<section class="hero"><div><div class="eyebrow"><i class="pulse"></i> YOUR NEXT GAME IS RIGHT HERE</div><h1>LESS SCROLL.<br><span>MORE PLAY.</span></h1><p>A fresh playground packed with quick challenges, clever puzzles and arcade classics. Pick a game, jump straight in and chase your next high score. No downloads. No account. Just play.</p><div class="heroactions"><a class="primary" href="#library">EXPLORE GAMES&nbsp; ↘</a><button class="secondary" id="surprise">✦ Surprise me</button></div></div><div class="heroart"><div class="orbit"></div><div class="floatcard fc1">PICK YOUR MODE<strong>Arcade · Puzzle · Brain</strong></div><div class="heroemoji">🕹️</div><div class="floatcard fc2">READY WHEN YOU ARE<strong>Instant browser play ↗</strong></div></div></section>
+<section class="stats"><div class="stat"><strong id="gameCount">50+</strong><span>GAMES TO EXPLORE</span></div><div class="stat"><strong>0</strong><span>DOWNLOADS NEEDED</span></div><div class="stat"><strong id="playedCount">0</strong><span>GAMES YOU'VE PLAYED</span></div></section>
+<section id="library"><div class="sectionhead"><div><h2>Find your next favourite</h2><p>Small games. Big replay energy.</p></div></div><div class="tools"><div class="search"><input id="search" type="search" placeholder="Search games, categories..." aria-label="Search games"></div><button class="filter" id="allBtn">All games</button><button class="filter" id="favBtn">♡ Favourites</button></div><div class="filters" id="filters"></div><div class="sectionhead"><div><h2 id="listTitle">All games</h2><p id="listMeta">Choose a game to start playing</p></div></div><div class="gamegrid" id="gameGrid"></div><button class="loadmore" id="loadMore">SHOW MORE GAMES ↓</button></section>
+<footer class="footer"><div><b>GAMEZ.RUN.PLACE</b> · A little corner of the internet made for play.</div><div>Made with care · <a href="https://toolz.run.place">Explore Toolz ↗</a></div></footer>
+</main>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="gameTitle"><div class="gamewindow"><div class="gamebar"><h2 id="gameTitle">Game</h2><button class="close" id="closeGame">✕ Close</button></div><div class="gamearea" id="gameArea"></div></div></div>
 <script>
-document.querySelectorAll('.f').forEach(f=>f.onclick=()=>{document.querySelectorAll('.f').forEach(x=>x.classList.remove('active'));f.classList.add('active')})
-document.querySelectorAll('.card').forEach(c=>c.onclick=()=>alert('Launch: '+c.querySelector('h3').innerText))
+const rawGames = [
+["Neon Reflex","⚡","Arcade","reaction","Test your timing in a fast target challenge.","Quick Play"],
+["Meteor Tap","☄️","Arcade","tap","Tap fast before the countdown ends.","Quick Play"],
+["Pixel Pop","🟣","Arcade","reaction","Catch the moving pixel as it jumps around.","Quick Play"],
+["Lightning Fingers","⚡","Arcade","tap","How many clean taps can you land?","Quick Play"],
+["Target Rush","🎯","Arcade","reaction","Track the target and build a streak.","Quick Play"],
+["Snake Classic","🐍","Arcade","snake","Guide the snake and collect the glowing dots.","Classic"],
+["Snake Neon","🐉","Arcade","snake","A faster neon take on the timeless snake game.","Arcade"],
+["Orbit Snake","🪐","Arcade","snake","Keep moving and beat your best score.","Arcade"],
+["Paddle Panic","🏓","Arcade","pong","Keep the ball in play against the computer.","Classic"],
+["Brick Breaker","🧱","Arcade","breakout","Clear the bricks with your paddle.","Classic"],
+["2048","🔢","Puzzle","2048","Combine matching tiles to reach 2048.","Numbers"],
+["2048: Deep Space","🌌","Puzzle","2048","A cosmic number-merging challenge.","Numbers"],
+["2048: Mint","🟩","Puzzle","2048","Plan your moves and merge the tiles.","Numbers"],
+["Slide Lab","🧩","Puzzle","slide","Put the numbered tiles back in order.","Sliding"],
+["Number Shuffle","🔀","Puzzle","slide","A fresh sliding puzzle every round.","Sliding"],
+["Memory Match","🧠","Brain","memory","Find matching pairs and train your memory.","Memory"],
+["Emoji Match","😺","Brain","memory","Match the hidden emoji pairs.","Memory"],
+["Color Recall","🎨","Brain","sequence","Repeat the colour sequence correctly.","Memory"],
+["Pattern Pulse","🔮","Brain","sequence","Watch the pattern and repeat it.","Pattern"],
+["Soundless Simon","💠","Brain","sequence","Remember the growing sequence of lights.","Pattern"],
+["Quick Maths","➗","Brain","math","Solve as many quick sums as you can.","Math"],
+["Number Ninja","🥷","Brain","math","Race through bite-sized number problems.","Math"],
+["Math Sprint","📐","Brain","math","A timed mental maths sprint.","Math"],
+["Equation Dash","🧮","Brain","math","Find the missing answer before time runs out.","Math"],
+["Word Scramble","🔤","Word","word","Unscramble the mixed-up word.","Words"],
+["Word Sprint","📚","Word","typing","Type the phrase accurately before time is up.","Typing"],
+["Letter Storm","🌪️","Word","typing","Test your typing speed and precision.","Typing"],
+["Typing Turbo","⌨️","Word","typing","Build speed with a quick typing challenge.","Typing"],
+["Odd One Out","🦊","Brain","odd","Spot the one tile that doesn't belong.","Visual"],
+["Emoji Detective","🕵️","Brain","odd","Find the different emoji in the grid.","Visual"],
+["Color Finder","🌈","Brain","odd","Find the tile with a slightly different shade.","Visual"],
+["Tic Tac Toe","⭕","Strategy","ttt","Play a classic match against a smart computer.","Classic"],
+["Grid Genius","❎","Strategy","ttt","Can you outsmart the computer on the grid?","Strategy"],
+["Mini Quiz","❓","Trivia","quiz","A mixed general-knowledge quick quiz.","Quiz"],
+["Science Sprint","🔬","Trivia","quiz","Quick science questions for curious minds.","Quiz"],
+["World Explorer","🌍","Trivia","quiz","Test what you know about our world.","Quiz"],
+["Space Facts","🚀","Trivia","quiz","A tiny quiz about the universe.","Quiz"],
+["Sports Brain","🏆","Trivia","quiz","A quick round of sports knowledge.","Quiz"],
+["Maze Runner","🌀","Puzzle","maze","Find your way through a changing maze.","Maze"],
+["Tiny Labyrinth","🧭","Puzzle","maze","Navigate the maze and reach the goal.","Maze"],
+["Path Finder","🗺️","Puzzle","maze","Think ahead and find the exit.","Maze"],
+["Reaction Grid","▦","Arcade","gridtap","Tap the highlighted squares in order.","Grid"],
+["Color Cascade","💎","Puzzle","gridtap","Clear a sequence of glowing targets.","Grid"],
+["Bubble Burst","🫧","Arcade","bubble","Pop the bubbles before the round ends.","Arcade"],
+["Star Catcher","⭐","Arcade","catch","Catch falling stars with your basket.","Arcade"],
+["Fruit Catch","🍉","Arcade","catch","Catch the falling fruit and avoid misses.","Arcade"],
+["Focus Flow","🧘","Casual","focus","Stay focused through a calm visual challenge.","Casual"],
+["Quick Count","🔟","Brain","count","Count the symbols before the timer runs out.","Numbers"],
+["Sequence Solver","🔢","Brain","pattern","Work out the next number in the sequence.","Numbers"],
+["Mini Golf Putt","⛳","Sports","golf","Set your power and putt toward the target.","Sports"],
+["Goal Rush","⚽","Sports","goal","Time your shot and score a goal.","Sports"],
+["Basket Bounce","🏀","Sports","basket","Aim your shot and beat the high score.","Sports"],
+["Pong Neon","🏓","Sports","pong","A glowing paddle duel against the CPU.","Sports"],
+["Block Break","🟦","Arcade","breakout","Break through the colourful block wall.","Arcade"]
+];
+const games=rawGames.map((g,i)=>({id:i+1,name:g[0],emoji:g[1],cat:g[2],type:g[3],desc:g[4],tag:g[5],glow:["#a7f36b33","#72d9ff33","#ff78ae33","#a78bfa33"][i%4]}));
+const $=s=>document.querySelector(s), store=(k,v)=>localStorage.setItem(k,JSON.stringify(v)), read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+let favorites=read("gamez-favs",[]),played=read("gamez-played",[]),activeCat="All",showFav=false,visible=16,activeGame=null,gameTimer=null,gameState={};
+const cats=["All","Arcade","Puzzle","Brain","Word","Trivia","Strategy","Sports","Casual"];
+function drawFilters(){ $("#filters").innerHTML=cats.map(c=>'<button class="filter '+(c===activeCat?'active':'')+'" data-cat="'+c+'">'+c+'</button>').join("");$("#filters").querySelectorAll("button").forEach(b=>b.onclick=()=>{activeCat=b.dataset.cat;visible=16;drawFilters();render()})}
+function render(){let q=$("#search").value.trim().toLowerCase();let list=games.filter(g=>(activeCat==="All"||g.cat===activeCat)&&(!showFav||favorites.includes(g.id))&&(!q||(g.name+" "+g.cat+" "+g.desc).toLowerCase().includes(q)));$("#listTitle").textContent=showFav?"Your favourites":activeCat==="All"?"All games":activeCat+" games";$("#listMeta").textContent=list.length+" games ready to play";$("#gameGrid").innerHTML=list.slice(0,visible).map(g=>'<article class="gamecard"><div class="gameart" style="--glow:'+g.glow+'"><span class="gamebadge">'+g.cat.toUpperCase()+'</span><button class="fav '+(favorites.includes(g.id)?"on":"")+'" data-fav="'+g.id+'" aria-label="Toggle favourite">'+(favorites.includes(g.id)?"♥":"♡")+'</button><span class="gameemoji">'+g.emoji+'</span></div><div class="gamebody"><h3>'+g.name+'</h3><p>'+g.desc+'</p><div class="gamefoot"><span class="tag">'+g.tag+'</span><button class="playmini" data-play="'+g.id+'">PLAY ↗</button></div></div></article>').join("")||'<div class="empty">No games found. Try another search or category.</div>';$("#loadMore").style.display=list.length>visible?"block":"none";$("#favCount").textContent=favorites.length;$("#playedCount").textContent=played.length;$("#gameCount").textContent=games.length+"+";$("#gameGrid").querySelectorAll("[data-play]").forEach(b=>b.onclick=()=>launch(+b.dataset.play));$("#gameGrid").querySelectorAll("[data-fav]").forEach(b=>b.onclick=()=>toggleFav(+b.dataset.fav))}
+function toggleFav(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];store("gamez-favs",favorites);render()}
+function finish(){if(gameTimer){clearInterval(gameTimer);gameTimer=null}}
+function launch(id){activeGame=games.find(g=>g.id===id);if(!activeGame)return;finish();played=[id,...played.filter(x=>x!==id)].slice(0,100);store("gamez-played",played);render();$("#gameTitle").textContent=activeGame.name;$("#modal").classList.add("open");startGame()}
+function closeGame(){$("#modal").classList.remove("open");finish();activeGame=null}
+function area(html){$("#gameArea").innerHTML=html}
+function startGame(){gameState={score:0,round:0};const t=activeGame.type;({reaction:gameReaction,tap:gameTap,math:gameMath,memory:gameMemory,sequence:gameMemory,typing:gameTyping,word:gameWord,odd:gameOdd,quiz:gameQuiz,ttt:gameTTT,slide:gameSlide,snake:gameSnake,pong:gamePong,breakout:gameBreakout,maze:gameMaze,gridtap:gameGridTap,bubble:gameBubble,catch:gameCatch,focus:gameFocus,count:gameCount,pattern:gamePattern,golf:gameGolf,goal:gameGoal,basket:gameBasket,2048:game2048})[t]?.()||gameGeneric()}
+function intro(title,desc,btn,fn){area('<div class="bigemoji">'+activeGame.emoji+'</div><h3>'+title+'</h3><p>'+desc+'</p><div class="gamecontrols"><button class="gamebtn" id="begin">'+btn+'</button></div>');$("#begin").onclick=fn}
+function endScreen(msg,score){finish();area('<div class="bigemoji">🏁</div><h3>'+msg+'</h3><div class="scoreline">SCORE: '+score+'</div><p>Nice round. Every try is a chance to beat your best.</p><div class="gamecontrols"><button class="gamebtn" id="again">PLAY AGAIN</button><button class="gamebtn alt" id="done">BACK TO GAMES</button></div>');$("#again").onclick=startGame;$("#done").onclick=closeGame}
+function gameTap(){intro("Tap storm","Tap the button as many times as you can before the 10 second timer ends.","START ROUND",()=>{let n=0,s=10;area('<div class="scoreline" id="timer">10 seconds</div><h3 id="tapScore">0</h3><button class="gamebtn" id="tapBtn" style="font-size:22px;padding:28px 42px">TAP!</button>');$("#tapBtn").onclick=()=>{$("#tapScore").textContent=++n};gameTimer=setInterval(()=>{s--;$ ("#timer").textContent=s+" seconds";if(s<=0)endScreen("Time is up!",n)},1000)})}
+function gameReaction(){intro("Catch the target","Tap the target as it jumps to a new spot. Score as many as you can in 15 seconds.","START",()=>{let n=0,s=15;area('<div class="scoreline" id="rtimer">15s · Score 0</div><div id="targetZone" style="position:relative;width:min(100%,480px);height:220px;background:#080d15;border:1px solid var(--line);border-radius:14px;overflow:hidden"><button id="target" class="gamebtn" style="position:absolute;border-radius:50%;width:58px;height:58px;padding:0;font-size:23px">✦</button></div>');let move=()=>{$("#target").style.left=Math.random()*80+"%";$("#target").style.top=Math.random()*72+"%"};$("#target").onclick=()=>{n++;$("#rtimer").textContent=s+"s · Score "+n;move()};move();gameTimer=setInterval(()=>{s--;$ ("#rtimer").textContent=s+"s · Score "+n;if(!s)endScreen("Great reflexes!",n)},1000)})}
+function gameMath(){intro("Quick maths","Solve 10 quick sums. Type your answer and press enter.","START",()=>{let n=0,score=0,a,b,op;const next=()=>{if(n>=10)return endScreen("Math sprint complete",score);n++;a=2+Math.floor(Math.random()*12);b=1+Math.floor(Math.random()*12);op=Math.random()<.5?"+":"×";area('<div class="scoreline">QUESTION '+n+' / 10 · SCORE '+score+'</div><h3 style="font-size:38px">'+a+' '+op+' '+b+' = ?</h3><div class="gamecontrols"><input class="gameinput" id="answer" type="number" inputmode="numeric" placeholder="Your answer"><button class="gamebtn" id="submit">CHECK</button></div><p id="feedback">Trust your brain.</p>');const check=()=>{let v=Number($("#answer").value),correct=op==="+"?a+b:a*b;if(v===correct)score+=10;$("#feedback").textContent=v===correct?"Correct! +10":"Not quite. The answer was "+correct;setTimeout(next,650)};$("#submit").onclick=check;$("#answer").onkeydown=e=>{if(e.key==="Enter")check()};$("#answer").focus()};next()})}
+function gameMemory(){intro("Memory lights","Watch the sequence, then repeat it using the four buttons.","START",()=>{let seq=[],pos=0,round=0;const colors=["🟢","🔵","🟣","🟠"];area('<div class="scoreline" id="memScore">ROUND 1</div><h3 id="memMsg">Watch closely...</h3><div class="tiles" id="memTiles">'+colors.map((c,i)=>'<button class="tile" data-i="'+i+'">'+c+'</button>').join("")+'</div><p>Repeat the sequence in the same order.</p>');const tiles=[...$("#memTiles").children];function flash(){tiles.forEach(x=>x.classList.remove("good"));let i=0;$("#memMsg").textContent="Watch the pattern";let timer=setInterval(()=>{if(i>=seq.length){clearInterval(timer);pos=0;$("#memMsg").textContent="Your turn!";return}tiles[seq[i]].classList.add("good");setTimeout(()=>tiles[seq[i]].classList.remove("good"),300);i++},650)}function add(){seq.push(Math.floor(Math.random()*4));round++;$("#memScore").textContent="ROUND "+round;flash()}tiles.forEach((el)=>el.onclick=()=>{if(pos>=seq.length)return;let v=+el.dataset.i;if(v!==seq[pos]){endScreen("Pattern broken!",(round-1)*10);return}pos++;if(pos===seq.length)setTimeout(add,500)});add()})}
+function gameTyping(){const phrases=["small steps make big progress","play learn repeat","curiosity is your superpower","keep calm and keep playing","every puzzle has a pattern"];intro("Typing turbo","Type the phrase exactly as shown. Your timer starts when you begin.","START",()=>{let phrase=phrases[Math.floor(Math.random()*phrases.length)],s=25;area('<div class="scoreline" id="typetime">25 seconds</div><h3>'+phrase+'</h3><input class="gameinput" id="typein" style="width:min(100%,420px)" placeholder="Type the phrase here" autocomplete="off"><p id="typefeedback">The clock starts with your first key.</p>');let started=false;$("#typein").oninput=()=>{if(!started){started=true;gameTimer=setInterval(()=>{s--;$("#typetime").textContent=s+" seconds";if(!s)endScreen("Time!",$("#typein").value.length)},1000)}if($("#typein").value===phrase){let score=Math.max(10,phrase.length*2+s);endScreen("Perfect typing!",score)}};$("#typein").focus()})}
+function gameWord(){const words=["planet","garden","puzzle","rocket","orange","silver","castle","bright","stream","jungle"];intro("Word scramble","Unscramble the letters to reveal the hidden word.","START",()=>{let word=words[Math.floor(Math.random()*words.length)],scr=word.split("").sort(()=>Math.random()-.5).join("");area('<div class="bigemoji">🔤</div><div class="scoreline">UNSCRAMBLE THIS</div><h3 style="font-size:35px;letter-spacing:8px">'+scr.toUpperCase()+'</h3><input id="wordin" class="gameinput" placeholder="Your word"><div class="gamecontrols"><button id="wordcheck" class="gamebtn">CHECK</button></div><p id="wordmsg"></p>');$("#wordcheck").onclick=()=>{if($("#wordin").value.toLowerCase().trim()===word)endScreen("Word wizard!",100);else $("#wordmsg").textContent="Not quite. Try another arrangement!"};$("#wordin").focus()})}
+function gameOdd(){intro("Odd one out","Find the one emoji that is different from all the others.","START",()=>{let score=0,round=0;const icons=["🍎","🍋","🍇","🍓","🍒","🥝","🍊","🍉"];function next(){round++;if(round>8)return endScreen("Sharp eyes!",score);let base=icons[Math.floor(Math.random()*icons.length)],other=icons[(icons.indexOf(base)+1)%icons.length],odd=Math.floor(Math.random()*16);area('<div class="scoreline">ROUND '+round+' / 8 · SCORE '+score+'</div><h3>Find the different one</h3><div class="tiles" id="oddgrid">'+Array.from({length:16},(_,i)=>'<button class="tile" data-i="'+i+'">'+(i===odd?other:base)+'</button>').join("")+'</div>');$("#oddgrid").querySelectorAll("button").forEach(b=>b.onclick=()=>{if(+b.dataset.i===odd){score+=10;next()}else{b.classList.add("bad");setTimeout(()=>endScreen("Good try!",score),450)}})}next()})}
+const quizData=[["Which planet is known as the Red Planet?","Mars",["Venus","Mars","Jupiter","Mercury"]],["How many sides has a hexagon?","6",["5","6","7","8"]],["Which gas do plants absorb?","Carbon dioxide",["Oxygen","Helium","Carbon dioxide","Hydrogen"]],["What is the largest ocean?","Pacific",["Atlantic","Indian","Arctic","Pacific"]],["How many minutes are in an hour?","60",["30","45","60","90"]],["Which animal is the tallest?","Giraffe",["Elephant","Giraffe","Horse","Camel"]],["What is H2O commonly called?","Water",["Salt","Water","Oxygen","Sugar"]],["Which shape has three sides?","Triangle",["Square","Circle","Triangle","Rectangle"]]];
+function gameQuiz(){intro("Quick quiz","Answer five quick general-knowledge questions.","START QUIZ",()=>{let n=0,score=0;function next(){if(n===5)return endScreen("Quiz complete!",score);let q=quizData[Math.floor(Math.random()*quizData.length)];n++;area('<div class="scoreline">QUESTION '+n+' / 5 · SCORE '+score+'</div><h3>'+q[0]+'</h3><div class="gamecontrols" id="answers" style="flex-direction:column;width:min(100%,340px)">'+q[2].map(a=>'<button class="gamebtn alt">'+a+'</button>').join("")+'</div>');[...$("#answers").children].forEach(b=>b.onclick=()=>{if(b.textContent===q[1])score+=20;next()})}next()})}
+function gameTTT(){intro("Tic tac toe","You are X. Get three in a row before the computer does.","PLAY",()=>{let board=Array(9).fill(""),turn=0;function draw(){area('<div class="scoreline">YOU: X · COMPUTER: O</div><div class="tiles" id="ttt" style="grid-template-columns:repeat(3,76px)">'+board.map((v,i)=>'<button class="tile" style="height:76px;font-size:30px" data-i="'+i+'">'+v+'</button>').join("")+'</div><p id="tttmsg">Your move</p>');$("#ttt").querySelectorAll("button").forEach(b=>b.onclick=()=>move(+b.dataset.i))}function winner(){for(let [a,b,c] of [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]])if(board[a]&&board[a]===board[b]&&board[b]===board[c])return board[a];return board.every(Boolean)?"draw":""}function move(i){if(board[i]||winner())return;board[i]="X";if(winner()){return endScreen(winner()==="X"?"You win!":"Draw!",winner()==="X"?100:30)}let empty=board.map((v,j)=>v?null:j).filter(v=>v!==null);if(empty.length){let pick=empty.find(j=>{let copy=[...board];copy[j]="O";return testWin(copy,"O")})??empty.find(j=>{let copy=[...board];copy[j]="X";return testWin(copy,"X")})??empty[Math.floor(Math.random()*empty.length)];board[pick]="O"}let w=winner();if(w)return endScreen(w==="O"?"Computer wins!":"Draw!",w==="X"?100:20);draw()}function testWin(b,p){return [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]].some(l=>l.every(i=>b[i]===p))}draw()})}
+function gameSlide(){intro("Sliding tiles","Arrange the numbers from 1 to 8, with the empty tile last.","START",()=>{let b=[1,2,3,4,5,6,7,0];for(let i=0;i<70;i++){let z=b.indexOf(0),opts=[z%3?z-1:-1,z%3<2?z+1:-1,z>2?z-3:-1,z<6?z+3:-1].filter(x=>x>=0);let j=opts[Math.floor(Math.random()*opts.length)];[b[z],b[j]]=[b[j],b[z]]}function draw(){area('<div class="scoreline">SLIDE THE TILES INTO ORDER</div><div class="tiles" id="slidegrid" style="grid-template-columns:repeat(3,76px)">'+b.map((v,i)=>'<button class="tile" style="height:76px;font-size:25px" data-i="'+i+'">'+(v||"")+'</button>').join("")+'</div><p>Tap a tile next to the empty space.</p>');$("#slidegrid").querySelectorAll("button").forEach(x=>x.onclick=()=>{let i=+x.dataset.i,z=b.indexOf(0);if(Math.abs(i-z)===3||(Math.floor(i/3)===Math.floor(z/3)&&Math.abs(i-z)===1)){[b[i],b[z]]=[b[z],b[i]];if(b.join(",")==="1,2,3,4,5,6,7,0")endScreen("Puzzle solved!",100);else draw()}})}draw()})}
+function game2048(){intro("2048","Use arrow keys or swipe to merge matching numbers. Reach 2048!","START",()=>{let b=Array(16).fill(0),score=0;function add(){let e=b.map((v,i)=>v?null:i).filter(v=>v!==null);if(e.length)b[e[Math.floor(Math.random()*e.length)]]=Math.random()<.9?2:4}function draw(){area('<div class="scoreline">SCORE '+score+' · REACH 2048</div><div class="tiles" id="board2048">'+b.map((v,i)=>'<div class="tile" style="display:grid;place-items:center;background:'+(v?'#a7f36b'+(v>64?'55':'33'):'#ffffff08')+';color:var(--text)">'+(v||"")+'</div>').join("")+'</div><p>Use your keyboard arrow keys to move tiles.</p>');}function move(dir){let old=b.join();for(let k=0;k<4;k++){let ids=Array.from({length:4},(_,i)=>dir==="left"?k*4+i:dir==="right"?k*4+3-i:dir==="up"?i*4+k:(3-i)*4+k);let vals=ids.map(i=>b[i]).filter(Boolean),out=[];for(let i=0;i<vals.length;i++){if(vals[i]===vals[i+1]){out.push(vals[i]*2);score+=vals[i]*2;i++}else out.push(vals[i])}while(out.length<4)out.push(0);ids.forEach((id,i)=>b[id]=out[i])}if(old!==b.join())add();if(b.includes(2048))return endScreen("2048 reached!",score);draw()}add();add();draw();const key=e=>{let d={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"up",ArrowDown:"down"}[e.key];if(d){e.preventDefault();move(d)}};window.addEventListener("keydown",key);const prev=closeGame;$("#closeGame").onclick=()=>{window.removeEventListener("keydown",key);closeGame()};})}
+function gameSnake(){intro("Snake classic","Use arrow keys or the buttons to collect dots. Don't hit the walls or yourself.","START",()=>{let c=document.createElement("canvas");c.width=320;c.height=320;c.className="canvasgame";area('<div class="scoreline" id="snscore">SCORE 0</div>');$("#gameArea").append(c);let ctx=c.getContext("2d"),snake=[{x:8,y:8},{x:7,y:8},{x:6,y:8}],dir={x:1,y:0},food={x:13,y:10},score=0;function paint(){ctx.fillStyle="#080d15";ctx.fillRect(0,0,320,320);ctx.fillStyle="#a7f36b";snake.forEach(p=>ctx.fillRect(p.x*20+2,p.y*20+2,16,16));ctx.fillStyle="#ff78ae";ctx.beginPath();ctx.arc(food.x*20+10,food.y*20+10,7,0,7);ctx.fill()}function step(){let h={x:snake[0].x+dir.x,y:snake[0].y+dir.y};if(h.x<0||h.y<0||h.x>=16||h.y>=16||snake.some(p=>p.x===h.x&&p.y===h.y))return endScreen("Snake over!",score);snake.unshift(h);if(h.x===food.x&&h.y===food.y){score+=10;$("#snscore").textContent="SCORE "+score;food={x:Math.floor(Math.random()*16),y:Math.floor(Math.random()*16)}}else snake.pop();paint()}const key=e=>{let d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0]}[e.key];if(d&&!(d[0]===-dir.x&&d[1]===-dir.y)){dir={x:d[0],y:d[1]};e.preventDefault()}};window.addEventListener("keydown",key);gameTimer=setInterval(step,145);paint();$("#gameArea").insertAdjacentHTML("beforeend",'<div class="gamecontrols"><button class="gamebtn alt" data-dir="0,-1">↑</button><button class="gamebtn alt" data-dir="-1,0">←</button><button class="gamebtn alt" data-dir="0,1">↓</button><button class="gamebtn alt" data-dir="1,0">→</button></div>');$("#gameArea").querySelectorAll("[data-dir]").forEach(b=>b.onclick=()=>{let [x,y]=b.dataset.dir.split(",").map(Number);if(!(x===-dir.x&&y===-dir.y))dir={x,y}});const oldClose=$("#closeGame").onclick;$("#closeGame").onclick=()=>{window.removeEventListener("keydown",key);closeGame()}})}
+function gamePong(){intro("Paddle panic","Move your paddle with your mouse or touch. Keep the ball alive!","START",()=>canvasPaddle(false))}
+function gameBreakout(){intro("Brick breaker","Bounce the ball into the blocks. Move your paddle to keep it alive.","START",()=>canvasPaddle(true))}
+function canvasPaddle(bricks){let c=document.createElement("canvas");c.width=420;c.height=270;c.className="canvasgame";area('<div class="scoreline" id="pScore">SCORE 0</div>');$("#gameArea").append(c);let x=210,y=120,dx=3,dy=3,p=180,score=0,blocks=Array.from({length:bricks?28:0},(_,i)=>({x:10+(i%7)*58,y:20+Math.floor(i/7)*23,on:true}));function draw(){let z=c.getContext("2d");z.fillStyle="#080d15";z.fillRect(0,0,420,270);z.fillStyle="#a7f36b";z.fillRect(p,245,75,9);z.beginPath();z.arc(x,y,7,0,7);z.fill();if(bricks){z.fillStyle="#72d9ff";blocks.filter(b=>b.on).forEach(b=>z.fillRect(b.x,b.y,48,14))}}function step(){x+=dx;y+=dy;if(x<7||x>413)dx*=-1;if(y<7)dy*=-1;if(y>238&&y<254&&x>p-5&&x<p+80){dy=-Math.abs(dy);dx+=(x-(p+37))/25}if(y>270)return endScreen("Round over!",score);if(bricks)blocks.forEach(b=>{if(b.on&&x>b.x&&x<b.x+48&&y>b.y&&y<b.y+14){b.on=false;dy*=-1;score+=10}});if(bricks&&!blocks.some(b=>b.on))return endScreen("All blocks cleared!",score);$("#pScore").textContent="SCORE "+score;draw()}c.onpointermove=e=>{let r=c.getBoundingClientRect();p=(e.clientX-r.left)*420/r.width-37};gameTimer=setInterval(step,16);draw()}
+function gameMaze(){intro("Maze runner","Use the arrow keys or buttons to reach the green exit.","START",()=>{let n=5,pos=0;function draw(){let cells=Array.from({length:25},(_,i)=>'<div style="width:43px;height:43px;border-radius:7px;background:'+(i===24?'#a7f36b':i===pos?'#72d9ff':'#202b3c')+';display:grid;place-items:center;color:#08100a;font-size:20px">'+(i===pos?'●':i===24?'★':'')+'</div>').join("");area('<div class="scoreline">REACH THE STAR</div><div style="display:grid;grid-template-columns:repeat(5,43px);gap:4px;margin:15px">'+cells+'</div><div class="gamecontrols"><button class="gamebtn alt" data-m="-5">↑</button><button class="gamebtn alt" data-m="-1">←</button><button class="gamebtn alt" data-m="5">↓</button><button class="gamebtn alt" data-m="1">→</button></div><p>Move through the open grid.</p>');$("#gameArea").querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>step(+b.dataset.m))}function step(d){let next=pos+d;if(next<0||next>24||(d===1&&pos%5===4)||(d===-1&&pos%5===0))return;pos=next;if(pos===24)endScreen("You found the exit!",100);else draw()}draw();const key=e=>{let d={ArrowUp:-5,ArrowDown:5,ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();step(d)}};window.addEventListener("keydown",key);$("#closeGame").onclick=()=>{window.removeEventListener("keydown",key);closeGame()}})}
+function gameGridTap(){intro("Reaction grid","Tap the highlighted square as quickly as possible. Complete 10 rounds.","START",()=>{let n=0,score=0;function next(){if(n===10)return endScreen("Grid master!",score);n++;let good=Math.floor(Math.random()*16);area('<div class="scoreline">ROUND '+n+' / 10 · SCORE '+score+'</div><div class="tiles" id="gridtap">'+Array.from({length:16},(_,i)=>'<button class="tile" data-i="'+i+'" style="background:'+(i===good?'#a7f36b':'var(--panel2)')+'">'+(i===good?'✦':'')+'</button>').join("")+'</div><p>Tap the glowing square.</p>');$("#gridtap").querySelectorAll("button").forEach(b=>b.onclick=()=>{if(+b.dataset.i===good){score+=10;next()}else endScreen("Missed it!",score)})}next()})}
+function gameBubble(){intro("Bubble burst","Pop the bubbles as they appear. Score points before time runs out.","START",()=>{let score=0,s=20;function draw(){area('<div class="scoreline" id="btime">'+s+'s · SCORE '+score+'</div><div id="bzone" style="width:min(100%,450px);height:220px;background:#080d15;border-radius:14px;position:relative;overflow:hidden"></div>');let b=document.createElement("button");b.textContent="●";b.style.cssText="position:absolute;border:0;background:#72d9ff33;color:#72d9ff;font-size:42px;border-radius:50%;width:62px;height:62px;left:"+Math.random()*80+"%;top:"+Math.random()*65+"%";b.onclick=()=>{score+=5;draw()};$("#bzone").append(b)}draw();gameTimer=setInterval(()=>{s--;if($("#btime"))$("#btime").textContent=s+"s · SCORE "+score;if(!s)endScreen("Bubble burst!",score)},1000)})}
+function gameCatch(){intro("Star catcher","Move your basket left and right to catch falling stars. Use the buttons.","START",()=>{let score=0,s=25,x=45,star=20;function draw(){area('<div class="scoreline" id="ctime">'+s+'s · SCORE '+score+'</div><div id="catchzone" style="height:210px;width:min(100%,420px);background:#080d15;border-radius:14px;position:relative;overflow:hidden"><div style="position:absolute;left:'+star+'%;top:25px;font-size:25px">⭐</div><div style="position:absolute;left:'+x+'%;bottom:10px;font-size:35px">🧺</div></div><div class="gamecontrols"><button class="gamebtn alt" id="left">←</button><button class="gamebtn alt" id="right">→</button></div>');$("#left").onclick=()=>{x=Math.max(0,x-10);draw()};$("#right").onclick=()=>{x=Math.min(85,x+10);draw()}}draw();gameTimer=setInterval(()=>{s--;star=Math.random()*85;if(Math.abs(star-x)<14)score+=10;if($("#ctime"))draw();if(!s)endScreen("Star catcher!",score)},1000)})}
+function gameFocus(){intro("Focus flow","A calm challenge: wait for the green signal, then tap once. Don't rush.","BEGIN",()=>{let wait=1000+Math.random()*3000;area('<div class="bigemoji" id="focusdot">⚪</div><h3 id="focusmsg">Wait for green...</h3><button class="gamebtn" id="focusbtn" disabled>WAIT</button>');let ready=false,begin=Date.now();let t=setTimeout(()=>{ready=true;begin=Date.now();$("#focusdot").textContent="🟢";$("#focusmsg").textContent="NOW!";$("#focusbtn").disabled=false;$("#focusbtn").textContent="TAP"},wait);$("#focusbtn").onclick=()=>{if(ready)endScreen("Reaction time: "+(Date.now()-begin)+" ms",Math.max(0,1000-(Date.now()-begin)));};$("#gameArea").onclick=e=>{if(!ready&&e.target.id!=="focusbtn"){clearTimeout(t);endScreen("Too early!",0)}}})}
+function gameCount(){intro("Quick count","Count how many stars are shown. Complete five rounds.","START",()=>{let n=0,score=0;function next(){if(n===5)return endScreen("Counting complete!",score);n++;let count=3+Math.floor(Math.random()*9);area('<div class="scoreline">ROUND '+n+' / 5</div><div class="bigemoji" style="font-size:42px;max-width:400px;line-height:1.6">'+("⭐".repeat(count))+'</div><h3>How many stars?</h3><div class="gamecontrols"><input id="countin" class="gameinput" type="number" placeholder="Your answer"><button id="countcheck" class="gamebtn">CHECK</button></div>');$("#countcheck").onclick=()=>{if(+$("#countin").value===count)score+=20;next()}}next()})}
+function gamePattern(){intro("Sequence solver","Find the next number in each pattern.","START",()=>{let qs=[[2,4,6,8,10],[3,6,12,24,48],[1,4,9,16,25],[5,10,15,20,25],[2,3,5,8,12]];let n=0,score=0;function next(){if(n===5)return endScreen("Pattern pro!",score);let q=qs[n++];area('<div class="scoreline">PUZZLE '+n+' / 5</div><h3 style="font-size:28px;letter-spacing:3px">'+q.slice(0,-1).join(" · ")+' · ?</h3><div class="gamecontrols"><input id="patin" class="gameinput" type="number" placeholder="Next number"><button id="patcheck" class="gamebtn">CHECK</button></div>');$("#patcheck").onclick=()=>{if(+$("#patin").value===q[4])score+=20;next()}}next()})}
+function gameGolf(){intro("Mini golf putt","Choose your power and try to land close to the hole.","START",()=>{let shots=0;area('<div class="bigemoji">⛳</div><h3>Set your putt power</h3><input id="power" type="range" min="1" max="100" value="50" style="width:80%"><p id="powval">Power: 50</p><button class="gamebtn" id="putt">PUTT!</button>');$("#power").oninput=()=>$("#powval").textContent="Power: "+$("#power").value;$("#putt").onclick=()=>{let p=+$("#power").value;let score=Math.max(0,100-Math.abs(55-p)*2);endScreen(score>80?"Hole in one energy!":"Nice putt!",score)}})}
+function gameGoal(){intro("Goal rush","Choose the direction and try to score past the keeper.","KICK OFF",()=>{let n=0,score=0;function next(){if(n===5)return endScreen("Final whistle!",score);n++;area('<div class="scoreline">SHOT '+n+' / 5 · GOALS '+score+'</div><div class="bigemoji">🥅</div><h3>Where will you shoot?</h3><div class="gamecontrols">'+["LEFT","CENTER","RIGHT"].map(x=>'<button class="gamebtn alt">'+x+'</button>').join("")+'</div>');let keeper=["LEFT","CENTER","RIGHT"][Math.floor(Math.random()*3)];[...$("#gameArea").querySelectorAll("button")].forEach(b=>b.onclick=()=>{if(b.textContent!==keeper)score+=20;next()})}next()})}
+function gameBasket(){intro("Basket bounce","Pick your shot angle and try to sink the ball.","SHOOT",()=>{let score=0,n=0;function next(){if(n===5)return endScreen("Game over!",score);n++;area('<div class="scoreline">SHOT '+n+' / 5 · SCORE '+score+'</div><div class="bigemoji">🏀</div><h3>Choose your shot</h3><div class="gamecontrols"><button class="gamebtn alt">SOFT</button><button class="gamebtn alt">MEDIUM</button><button class="gamebtn alt">POWER</button></div>');let result=Math.floor(Math.random()*3);[...$("#gameArea").querySelectorAll("button")].forEach((b,i)=>b.onclick=()=>{if(i===result)score+=20;next()})}next()})}
+function gameGeneric(){intro(activeGame.name,activeGame.desc+" Start a quick challenge and see how far you can get.","PLAY NOW",()=>gameTap())}
+$("#search").oninput=render;$("#loadMore").onclick=()=>{visible+=16;render()};$("#favNav").onclick=()=>{showFav=true;activeCat="All";drawFilters();render();$("#library").scrollIntoView()};$("#favBtn").onclick=()=>{showFav=!showFav;$("#favBtn").classList.toggle("active",showFav);render()};$("#allBtn").onclick=()=>{showFav=false;activeCat="All";$("#favBtn").classList.remove("active");drawFilters();render()};$("#themeBtn").onclick=()=>{document.body.classList.toggle("light");localStorage.setItem("gamez-theme",document.body.classList.contains("light")?"light":"dark")};if(localStorage.getItem("gamez-theme")==="light")document.body.classList.add("light");$("#surprise").onclick=()=>launch(games[Math.floor(Math.random()*games.length)].id);document.querySelectorAll("[data-jump]").forEach(a=>a.onclick=()=>{activeCat=a.dataset.jump;showFav=false;drawFilters();render()});$("#closeGame").onclick=closeGame;$("#modal").onclick=e=>{if(e.target.id==="modal")closeGame()};document.addEventListener("keydown",e=>{if(e.key==="Escape")closeGame()});drawFilters();render();
 </script>
-</body>
-</html>
+</body></html>
