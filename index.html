@@ -170,7 +170,7 @@ canvas.addEventListener("pointermove",pointerMove);canvas.addEventListener("poin
 window.addEventListener("keydown",e=>{if(["ArrowLeft","ArrowRight"," ","ArrowUp","ArrowDown"].includes(e.key))e.preventDefault();keys[e.key===" "?"Space":e.key]=true;if(e.key===" "){launch();shoot()}if(e.key==="Enter")launch();if(e.key.toLowerCase()==="p")pause();if(e.key.toLowerCase()==="r"&&mode==="playing")newRun()});
 window.addEventListener("keyup",e=>{keys[e.key===" "?"Space":e.key]=false});
 $("leftBtn").onpointerdown=()=>keys.ArrowLeft=true;$("leftBtn").onpointerup=$("leftBtn").onpointerleave=()=>keys.ArrowLeft=false;$("rightBtn").onpointerdown=()=>keys.ArrowRight=true;$("rightBtn").onpointerup=$("rightBtn").onpointerleave=()=>keys.ArrowRight=false;$("fireBtn").onpointerdown=()=>{keys.Space=true;shoot()};$("fireBtn").onpointerup=$("fireBtn").onpointerleave=()=>keys.Space=false;$("launchBtn").onclick=launch;
-sound=!!profile.settings.sound;$("soundBtn").textContent=sound?"♫ SOUND ON":"♫ SOUND OFF";renderProfile();makeLevel();resetPaddle();draw();updateHud();showOverlay("⬡","READY TO BREAK?","Launch into an endless brick-breaking run. Collect upgrades, stack power-ups and survive increasingly complex levels.","START RUN ↗",true);
+sound=!!profile.settings.sound;$("soundBtn").textContent=sound?"♫ SOUND ON":"♫ SOUND OFF";renderProfile();saveProfile();makeLevel();resetPaddle();draw();updateHud();showOverlay("⬡","READY TO BREAK?","Launch into an endless brick-breaking run. Collect upgrades, stack power-ups and survive increasingly complex levels.","START RUN ↗",true);
 })();
 </script>
 </body></html>
